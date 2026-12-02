@@ -9,13 +9,19 @@ import config, llm_client, routes_chat
 logging.basicConfig(level=logging.INFO)
 app=FastAPI(title="OX IA", version="3.0.0", docs_url="/docs" if config.ENABLE_DOCS else None, redoc_url=None)
 app.include_router(routes_chat.router)
-# Arquivos do frontend ficam todos na raiz do repositório.
-@app.get("/static/style.css", include_in_schema=False)
-def stylesheet(): return FileResponse(config.STATIC_DIR / "style.css", media_type="text/css")
-@app.get("/static/app.js", include_in_schema=False)
-def javascript(): return FileResponse(config.STATIC_DIR / "app.js", media_type="application/javascript")
-@app.get("/static/favicon.svg", include_in_schema=False)
-def favicon(): return FileResponse(config.STATIC_DIR / "favicon.svg", media_type="image/svg+xml")
+# Frontend: todos os arquivos ficam na raiz do repositório.
+@app.get("/style.css", include_in_schema=False)
+def stylesheet():
+    return FileResponse(config.STATIC_DIR / "style.css", media_type="text/css")
+
+@app.get("/app.js", include_in_schema=False)
+def javascript():
+    return FileResponse(config.STATIC_DIR / "app.js", media_type="application/javascript")
+
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon():
+    return FileResponse(config.STATIC_DIR / "favicon.svg", media_type="image/svg+xml")
+
 CSP=("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
 @app.middleware("http")
 async def headers(request: Request, call_next):
