@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OX IA 2.0</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+  <!-- BLOCO: tela de acesso (login / cadastro) -->
+  <div id="auth-view" class="auth hidden">
+    <form id="auth-form" class="auth-card" novalidate>
+      <div class="brand"><span class="logo">OX</span><div><b>OX IA</b><small>Assistente inteligente</small></div></div>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tab-login" class="tab active" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" id="tab-register" class="tab" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+      <label for="auth-email">E-mail</label>
+      <input id="auth-email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="auth-password">Senha <small id="auth-hint" class="muted"></small></label>
+      <input id="auth-password" type="password" autocomplete="current-password" maxlength="128" required>
+      <p id="auth-error" class="form-error hidden" role="alert"></p>
+      <button id="auth-submit" class="primary" type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <!-- BLOCO: aplicação (barra lateral + conversa) -->
+  <div id="app-view" class="layout hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo">OX</span><div><b>OX IA</b><small>Assistente inteligente</small></div></div>
+      <button id="new-chat" class="primary" type="button">＋ Nova conversa</button>
+      <div class="side-title">HISTÓRICO</div>
+      <nav id="history" class="history" aria-label="Histórico de conversas"></nav>
+      <div class="side-bottom">
+        <small id="user-email" class="muted"></small>
+        <button id="settings-btn" class="ghost" type="button">⚙ Configurações</button>
+        <button id="logout-btn" class="ghost" type="button">⎋ Sair</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header>
+        <div><span class="eyebrow">ASSISTENTE PESSOAL</span><h1>Como posso ajudar?</h1></div>
+        <span id="status" class="status"><i></i> <span id="status-text">Verificando…</span></span>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversa"></section>
+
+      <div id="alert" class="alert hidden" role="alert"></div>
+      <div id="error" class="form-error hidden" role="alert"></div>
+
+      <form id="composer" class="composer">
+        <label for="prompt" class="sr-only">Mensagem</label>
+        <textarea id="prompt" rows="1" maxlength="8000" placeholder="Digite sua mensagem para a OX IA..."></textarea>
+        <button id="send" type="submit" aria-label="Enviar">➤</button>
+        <div class="hint">Enter para enviar · Shift + Enter para quebrar linha</div>
+      </form>
+    </main>
+  </div>
+
+  <!-- BLOCO: configurações (tema + base de conhecimento) -->
+  <dialog id="settings">
+    <div class="settings-card">
+      <button id="settings-close" class="close" type="button" aria-label="Fechar">×</button>
+      <h2>Configurações</h2>
+
+      <label for="theme">Aparência</label>
+      <select id="theme"><option value="dark">Escuro</option><option value="light">Claro</option></select>
+      <p class="muted">O tema é salvo neste navegador.</p>
+
+      <h3>Ensinar a OX IA</h3>
+      <p class="muted">Cadastre perguntas e respostas só suas. Elas complementam as respostas; não as limitam.</p>
+      <label for="kb-question">Pergunta</label>
+      <input id="kb-question" maxlength="500">
+      <label for="kb-answer">Resposta</label>
+      <textarea id="kb-answer" rows="3" maxlength="5000"></textarea>
+      <button id="kb-save" class="primary" type="button">Salvar conhecimento</button>
+      <p id="kb-feedback" class="muted" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>
