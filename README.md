@@ -1,27 +1,27 @@
-# OX IA — versão online sem banco de dados
+# OX IA — arquivos todos na raiz
 
-Esta versão foi organizada para que os arquivos principais fiquem diretamente na raiz do repositório GitHub.
+**Não há pastas no projeto.** Todos os arquivos necessários estão diretamente na raiz do repositório.
 
 ## Arquivos principais
-- `index.html`: interface da OX IA.
-- `style.css`: estilos e responsividade.
-- `app.js`: interação do chat no navegador.
-- `main.py`: API FastAPI e entrega do frontend.
-- `math_engine.py`, `safety.py`, `security.py`: módulos auxiliares preservados.
-- `render.yaml`: configuração de publicação no Render.
+- `index.html`: tela do chat.
+- `style.css`: visual.
+- `app.js`: interação do navegador.
+- `main.py`: servidor FastAPI.
+- `assistant.py`: decide como responder.
+- `math_engine.py`: cálculos matemáticos seguros.
+- `knowledge.py` + `conhecimento.json`: perguntas e respostas locais ao projeto.
+- `llm_client.py`: integração opcional com modelo externo.
+- `render.yaml`: configuração de deploy.
 
-## Publicação
+## Publicar
 1. Extraia este ZIP.
-2. Envie **os arquivos que estão dentro dele** diretamente para a raiz do repositório GitHub (não envie uma pasta externa contendo tudo).
-3. No Render, escolha **New > Blueprint** e conecte o repositório.
-4. Aguarde o deploy e abra a URL `https://...onrender.com` fornecida pelo Render.
+2. Abra a pasta extraída e selecione **todos os arquivos que estão dentro dela**.
+3. Envie esses arquivos diretamente para a raiz do repositório GitHub. Não crie uma pasta `OX_IA_TUDO_NA_RAIZ` dentro do GitHub.
+4. No Render, use New > Blueprint e conecte o repositório.
+5. O Render executa `uvicorn main:app --host 0.0.0.0 --port $PORT`.
 
-O `render.yaml` precisa aparecer na raiz do repositório, no mesmo nível de `main.py` e `requirements.txt`.
+## Uso sem provedor externo
+Sem API de modelo, a OX IA responde cálculos e perguntas encontradas em `conhecimento.json`. Para respostas generativas, configure `OX_LLM_BASE_URL`, `OX_LLM_MODEL` e `OX_LLM_API_KEY` nas variáveis do Render. Nunca coloque a chave no JavaScript ou no GitHub.
 
-## IA generativa
-A interface e os cálculos básicos funcionam sem provedor externo. Para perguntas gerais, configure no Render:
-- `OX_LLM_BASE_URL`: endereço-base compatível com OpenAI Chat Completions (por exemplo, URL que termina em `/v1`).
-- `OX_LLM_MODEL`: identificador do modelo.
-- `OX_LLM_API_KEY`: chave privada do provedor.
-
-Não coloque a chave em `app.js`, `index.html` ou no GitHub. GitHub armazena o código; Render executa o backend Python. GitHub Pages sozinho não executa FastAPI.
+## Armazenamento
+`conhecimento.json` é um arquivo versionado no GitHub. Alterações feitas nele devem ser enviadas por commit/push. O disco do serviço gratuito do Render pode ser efêmero; portanto, não use a aplicação para gravar conhecimento permanentemente em produção sem armazenamento persistente.

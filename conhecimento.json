@@ -1,0 +1,62 @@
+[
+  {
+    "question": "oi",
+    "answer": "Olá! Sou a OX IA. Como posso ajudar?",
+    "category": "saudacao"
+  },
+  {
+    "question": "olá",
+    "answer": "Olá! Sou a OX IA. Como posso ajudar?",
+    "category": "saudacao"
+  },
+  {
+    "question": "bom dia",
+    "answer": "Bom dia! Como posso ajudar?",
+    "category": "saudacao"
+  },
+  {
+    "question": "boa tarde",
+    "answer": "Boa tarde! Como posso ajudar?",
+    "category": "saudacao"
+  },
+  {
+    "question": "boa noite",
+    "answer": "Boa noite! Como posso ajudar?",
+    "category": "saudacao"
+  },
+  {
+    "question": "quem é você",
+    "answer": "Sou a OX IA, um assistente simples para responder dúvidas e resolver contas matemáticas.",
+    "category": "sobre"
+  },
+  {
+    "question": "o que é inteligência artificial",
+    "answer": "Inteligência artificial é uma área da computação que desenvolve sistemas capazes de executar tarefas que normalmente exigem capacidades como reconhecer padrões, compreender linguagem e fazer previsões.",
+    "category": "tecnologia"
+  },
+  {
+    "question": "o que é hardware",
+    "answer": "Hardware é a parte física de um computador ou dispositivo, como processador, memória RAM, armazenamento, placa-mãe e teclado.",
+    "category": "tecnologia"
+  },
+  {
+    "question": "o que é software",
+    "answer": "Software é o conjunto de programas e instruções que orientam o funcionamento de um computador ou dispositivo.",
+    "category": "tecnologia"
+  },
+  {
+    "question": "o que é internet",
+    "answer": "A internet é uma rede mundial que conecta computadores e outros dispositivos para trocar informações e oferecer serviços.",
+    "category": "tecnologia"
+  },
+  {
+    "question": "obrigado",
+    "answer": "Por nada! Se tiver outra dúvida ou conta, é só mandar.",
+    "category": "saudacao"
+  },
+  {
+    "question": "tchau",
+    "answer": "Até mais! Estarei por aqui quando precisar.",
+    "category": "saudacao"
+  }
+]

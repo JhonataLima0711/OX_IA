@@ -9,7 +9,9 @@ services:
     autoDeploy: true
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.8
+        value: 3.12.3
+      - key: OX_ENV
+        value: production
       - key: OX_LLM_BASE_URL
         sync: false
       - key: OX_LLM_MODEL
